@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rent {{ car.make }} {{ car.model_name }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+    <h1>Rent a Car: {{ car.make }} {{ car.model_name }}</h1>
+
+    <div class="car-details">
+        <p><strong>License Plate:</strong> {{ car.license_plate }}</p>
+        <p><strong>Year:</strong> {{ car.year }}</p>
+    </div>
+
+    <form method="post">
+        {% csrf_token %}
+        
+        {{ form.as_p }}
+
+        <button type="submit">Confirm Rental</button>
+    </form>
+    
+    <p><a href="{% url 'cars:car_list' %}">Back to list</a></p>
+</body>
+</html>
