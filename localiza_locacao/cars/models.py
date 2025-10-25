@@ -11,10 +11,10 @@ class Car(models.Model):
     STATUS_CHOICES = [
         ('Available', 'Available'),
         ('Rented', 'Rented'),
-        ('Maintenance', 'Maintenance'),
+        ('In Inspection', 'In Inspection'),
     ]
     status = models.CharField(
-        max_length=15,
+        max_length=20,
         choices=STATUS_CHOICES,
         default='Available',
     )

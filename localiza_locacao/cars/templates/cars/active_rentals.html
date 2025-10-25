@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aluguéis Ativos</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Gerenciamento de Aluguéis Ativos</h1>
+
+    <p><a href="{% url 'cars:car_list' %}">← Voltar para Carros Disponíveis</a></p>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li {% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if rentals %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID do Aluguel</th>
+                    <th>Carro (Placa)</th>
+                    <th>Cliente</th>
+                    <th>Data Retirada</th>
+                    <th>Data Devolução</th>
+                    <th>Status Atual</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rental in rentals %}
+                    <tr>
+                        <td>{{ rental.id }}</td>
+                        <td>{{ rental.car.make }} {{ rental.car.model_name }} ({{ rental.car.license_plate }})</td>
+                        <td>{{ rental.customer_name }} ({{ rental.customer_email }})</td>
+                        <td>{{ rental.start_date }}</td>
+                        <td>{{ rental.end_date }}</td>
+                        <td>{{ rental.car.status }}</td>
+                        <td>
+                            {% if rental.car.status == 'Rented' %}
+                                <a href="{% url 'cars:return_car' rental.id %}" class="rent-btn" style="background-color: #dc3545;">
+                                    Confirmar Devolução
+                                </a>
+                            {% else %}
+                                <span style="color: green;">Devolvido/Disponível</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Não há aluguéis ativos no sistema.</p>
+    {% endif %}
+</body>
+</html> 

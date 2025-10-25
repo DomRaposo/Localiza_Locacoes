@@ -3,26 +3,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Rent {{ car.make }} {{ car.model_name }}</title>
+    <title>Car Rental POC</title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
-</head>
-
-<body>
-    <h1>Rent a Car: {{ car.make }} {{ car.model_name }}</h1>
-
-    <div class="car-details">
-        <p><strong>License Plate:</strong> {{ car.license_plate }}</p>
-        <p><strong>Year:</strong> {{ car.year }}</p>
-    </div>
-
-    <form method="post">
-        {% csrf_token %}
-        
-        {{ form.as_p }}
-
-        <button type="submit">Confirm Rental</button>
-    </form>
     
-    <p><a href="{% url 'cars:car_list' %}">Back to list</a></p>
+    </head>
+<body>
+    <h1>Carros Disponíveis para Aluguel</h1>
+
+    {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+                <li {% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    {% if cars %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Placa (License Plate)</th>
+                    <th>Fabricante (Make)</th>
+                    <th>Modelo (Model)</th>
+                    <th>Ano (Year)</th>
+                    <th>Status</th>
+                    <th>Ação (Action)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for car in cars %}
+                    <tr>
+                        <td>{{ car.license_plate }}</td>
+                        <td>{{ car.make }}</td>
+                        <td>{{ car.model_name }}</td>
+                        <td>{{ car.year }}</td>
+                        <td>{{ car.status }}</td>
+                        <td>
+                            <a href="{% url 'cars:rent_car' car.id %}" class="rent-btn">
+                                Alugar Agora
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Não há carros disponíveis para aluguel no momento.</p>
+    {% endif %}
+
+    <br>
+    <p>
+        <a href="{% url 'cars:active_rentals' %}">Gerenciar Aluguéis Ativos</a> | 
+        <a href="{% url 'admin:index' %}">Painel Admin</a>
+    </p>
 </body>
 </html>

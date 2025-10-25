@@ -1,4 +1,3 @@
-# cars/views.py
 from django.shortcuts import render, get_object_or_404, redirect
 from django.urls import reverse
 from .models import Car, Rental
@@ -61,9 +60,14 @@ def return_car_view(request, rental_id):
    
     car = rental.car 
 
-    car.status = "availabe"
+    car.status = "In inspection"
     car.save()
 
     
     messages.success(request, f"Car {car.license_plate} returned successfully and is now Available.")
     return redirect('cars:car_list')
+
+def active_rentals(request):
+    rentals = Rental.objects.all().order_by('-registered_at')
+    context = {'rentals': rentals}
+    return render(request, 'cars/active_rentals.html', context)
